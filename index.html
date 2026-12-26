@@ -1,0 +1,182 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#090d18">
+<title>MISSION 2027</title>
+<style>
+:root{--bg:#090d18;--panel:#111827;--panel2:#151f30;--line:#253247;--muted:#8fa0b8;--text:#f3f6fc;--green:#37d69a;--green2:#123d32;--yellow:#f5c65b;--red:#f07878;--blue:#79aaff}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 20% -10%,#1a2b42 0,transparent 42%),var(--bg);color:var(--text);font:15px/1.45 system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+.wrap{max-width:920px;margin:auto;padding:20px 15px 60px}.top{display:flex;justify-content:space-between;align-items:center;gap:12px;margin:8px 0 20px}.brand{font-weight:900;letter-spacing:1.5px;font-size:20px}.brand span{color:var(--green)}.sub{color:var(--muted);font-size:12px}.datebox{color:var(--muted);font-size:12px;text-align:right}
+h1{font-size:25px;margin:0 0 5px}h2{font-size:17px;margin:0 0 14px}h3{font-size:14px;margin:0 0 8px}.muted{color:var(--muted)}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.card{background:linear-gradient(145deg,var(--panel),#0f1725);border:1px solid var(--line);border-radius:18px;padding:16px;margin:12px 0;box-shadow:0 8px 30px #0002}.hero{display:grid;grid-template-columns:1.1fr .9fr;gap:15px;align-items:center}.big{font-size:36px;font-weight:850;letter-spacing:-1px}.green{color:var(--green)}.pill{display:inline-block;padding:5px 9px;border-radius:99px;background:var(--green2);color:var(--green);font-size:11px;font-weight:700}.ring{width:116px;height:116px;border-radius:50%;display:grid;place-items:center;margin:auto;background:conic-gradient(var(--green) var(--p,0%),#263448 0);position:relative}.ring:before{content:"";position:absolute;inset:9px;background:var(--panel);border-radius:50%}.ring b{position:relative;font-size:22px}.row{display:flex;align-items:center;justify-content:space-between;gap:10px}.row+.row{margin-top:10px}.habit{display:flex;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid #25324788}.habit:last-child{border:0}.habit input{accent-color:var(--green);width:19px;height:19px}.habit label{flex:1}.tag{font-size:11px;color:var(--muted)}
+input,select,textarea,button{font:inherit}input[type=number],input[type=text],input[type=date],select,textarea{background:#0a1220;border:1px solid var(--line);border-radius:10px;color:var(--text);padding:10px;width:100%;min-width:0}input[type=checkbox]{cursor:pointer}button{border:1px solid var(--line);background:#1a2940;color:var(--text);padding:10px 13px;border-radius:11px;cursor:pointer;font-weight:650}button.primary{background:var(--green);color:#062117;border:0}button.ghost{background:transparent}button.danger{color:var(--red)}.btnrow{display:flex;gap:8px;flex-wrap:wrap}.field{display:flex;flex-direction:column;gap:5px;margin:8px 0}.field label{font-size:12px;color:var(--muted)}.subject{display:grid;grid-template-columns:1fr 90px;gap:10px;align-items:center;padding:9px 0;border-bottom:1px solid #25324788}.subject:last-child{border:0}.subject small{display:block;color:var(--muted);font-size:11px}.subject input{padding:8px}.metric{background:#0c1524;border:1px solid #223149;border-radius:13px;padding:12px}.metric b{font-size:21px;display:block}.bars{height:120px;display:flex;align-items:end;gap:8px;padding-top:12px}.barcol{flex:1;text-align:center;font-size:10px;color:var(--muted)}.bar{background:linear-gradient(180deg,var(--green),#168d68);border-radius:7px 7px 2px 2px;min-height:3px;margin-bottom:5px}.calendar{display:grid;grid-template-columns:repeat(7,1fr);gap:5px}.day{border:1px solid var(--line);border-radius:8px;text-align:center;padding:7px 0;font-size:11px;color:var(--muted);min-height:31px}.day.done{background:#123d32;color:var(--green);border-color:#23664f}.day.partial{background:#3d3218;color:var(--yellow);border-color:#6e5927}.day.today{outline:1px solid var(--blue)}.nav{display:flex;gap:7px;flex-wrap:wrap;margin:15px 0}.nav button.active{background:var(--green);color:#062117;border-color:var(--green)}.section{display:none}.section.active{display:block}.timer{font-size:34px;font-weight:850;font-variant-numeric:tabular-nums}.note{font-size:12px;color:var(--muted);line-height:1.5}.foot{text-align:center;color:#71829b;font-size:11px;margin-top:25px}
+@media(max-width:600px){.hero{grid-template-columns:1fr .65fr}.big{font-size:30px}.grid{gap:8px}.card{padding:13px}.wrap{padding:14px 12px 45px}.ring{width:94px;height:94px}.ring b{font-size:18px}}
+@media(max-width:600px){.nav{position:fixed;left:0;right:0;bottom:0;margin:0;z-index:9;background:var(--bg);border-top:1px solid var(--line);padding:6px 4px calc(6px + env(safe-area-inset-bottom));flex-wrap:nowrap;gap:2px}.nav button{flex:1;font-size:10px;padding:10px 2px}.wrap{padding-bottom:90px}}
+</style>
+<link rel="manifest" href="manifest.json"><link rel="icon" href="icon.png">
+</head>
+<body><main class="wrap">
+<header class="top"><div><div class="brand">MISSION <span>2027</span></div><div class="sub">Small steps. Serious results.</div></div><div class="datebox" id="todayLabel"></div></header>
+<div class="nav">
+<button class="active" data-tab="home">Dashboard</button><button data-tab="study">Study</button><button data-tab="creator">Techie Beam</button><button data-tab="gym">Gym & Habits</button><button data-tab="reports">Reports</button><button data-tab="plan">Routine</button>
+</div>
+<section id="home" class="section active">
+<div class="card hero"><div><span class="pill">TODAY'S MISSION</span><h1 id="greeting">Let's get to work.</h1><div class="muted">Consistency beats intensity.</div><div class="big green" id="doneCount">0/0</div><div class="sub">habits completed today</div></div><div class="ring" id="progressRing"><b id="progressText">0%</b></div></div>
+<div class="grid">
+<div class="metric"><span class="muted">Study time</span><b id="studyTotal">0h 0m</b><small class="muted">Target: 8 hours</small></div>
+<div class="metric"><span class="muted">Short uploaded</span><b id="uploadStatus">Not yet</b><small class="muted">Daily creator goal</small></div>
+<div class="metric"><span class="muted">Gym</span><b id="gymStatus">Pending</b><small class="muted">Sunday can be rest day</small></div>
+<div class="metric"><span class="muted">Sleep</span><b id="sleepStatus">—</b><small class="muted">Target: 7 hours</small></div>
+</div>
+<div class="card"><div class="row"><h2>Today's checklist</h2><span class="tag" id="checkHint">Tap to complete</span></div><div id="homeHabits"></div></div>
+<div class="card"><h2>Quick note</h2><textarea id="dailyNote" rows="3" placeholder="What went well? What needs work?"></textarea><div class="sub">Saved automatically on this device.</div></div>
+</section>
+<section id="study" class="section">
+<div class="card"><h2>RRB Group D — Study tracker</h2><div class="grid"><div class="metric"><span class="muted">Today's study</span><b id="studyTotal2">0h 0m</b></div><div class="metric"><span class="muted">Daily target</span><b>8h 00m</b></div></div>
+<div class="field"><label>Track time for</label><select id="timerSubject"><option>Mathematics</option><option>Reasoning</option><option>General Science</option><option>GK / GS</option><option>Revision & Practice</option></select></div>
+<div class="row"><div class="timer" id="timerDisplay">00:00:00</div><div class="btnrow"><button class="primary" id="timerStart">Start</button><button id="timerStop">Stop & Save</button></div></div><p class="note">Timer runs while this page is open. If you leave or close the page, stop and save first.</p>
+<h3 style="margin-top:18px">Subject-wise minutes today</h3><div id="subjectInputs"></div>
+<div class="field"><label>Lectures completed today</label><input type="number" min="0" id="lectures" placeholder="e.g. 2"></div><div class="field"><label>Questions practiced today</label><input type="number" min="0" id="questions" placeholder="e.g. 50"></div><div class="field"><label>Mock test score (optional)</label><input type="number" min="0" max="100" id="mock" placeholder="Out of 100"></div>
+<button class="primary" id="saveStudy">Save study record</button></div>
+</section>
+<section id="creator" class="section">
+<div class="card"><h2>Techie Beam — Daily Short</h2><p class="note">Keep the channel moving without letting it take over study time.</p><div id="creatorHabits"></div><div class="field"><label>Video title / idea</label><input id="videoIdea" type="text" placeholder="Today's Short idea"></div><div class="field"><label>Link (optional)</label><input id="videoLink" type="text" placeholder="YouTube URL"></div><button class="primary" id="saveCreator">Save creator progress</button></div>
+<div class="card"><h2>Creator rule</h2><div class="note">Batch-shoot when possible. Aim for a small daily publishing workflow. Protect your study blocks first.</div></div>
+</section>
+<section id="gym" class="section">
+<div class="card"><h2>Gym & personal habits</h2><div id="gymHabits"></div><div class="field"><label>Workout type</label><select id="workoutType"><option>Push</option><option>Pull</option><option>Legs / Shoulders</option><option>Cardio</option><option>Rest day</option><option>Other</option></select></div><div class="field"><label>Workout duration (minutes)</label><input type="number" id="workoutMinutes" min="0" placeholder="e.g. 90"></div><div class="field"><label>Sleep last night (hours)</label><input type="number" id="sleepHours" min="0" max="24" step=".5" placeholder="e.g. 7"></div><button class="primary" id="saveGym">Save gym & habits</button></div>
+</section>
+<section id="reports" class="section">
+<div class="card"><h2>Last 7 days — study hours</h2><div class="bars" id="weeklyBars"></div></div>
+<div class="card"><div class="row"><h2>Monthly calendar</h2><input type="month" id="monthPick" style="width:auto"></div><div class="calendar" id="calendar"></div><p class="note">Green = all daily habits completed · Yellow = some completed · No fill = no recorded activity.</p></div>
+<div class="card"><h2>Data backup</h2><p class="note">Your records are stored in this browser on this device. Export a backup regularly, especially before clearing browser data.</p><div class="btnrow"><button class="primary" id="exportData">Export backup</button><button id="importBtn">Import backup</button><button class="danger" id="clearDay">Clear today's record</button></div><input type="file" id="importFile" accept="application/json" hidden></div>
+</section>
+<section id="plan" class="section"></section>
+<div class="foot">MISSION 2027 · Your progress, your responsibility.</div>
+</main>
+<script>
+const KEY='mission2027_v1';
+const subjects=['Mathematics','Reasoning','General Science','GK / GS','Revision & Practice'];
+const creatorItems=['Idea selected','Script written','Shot recorded','Editing completed','Short uploaded'];
+const gymItems=['Workout completed','No unnecessary Instagram scrolling','Wake up on time','7+ hours sleep'];
+let db=JSON.parse(localStorage.getItem(KEY)||'{}'), timer=null, elapsed=0, timerStartAt=null;
+const $=id=>document.getElementById(id);
+const today=()=>new Date().toLocaleDateString('en-CA');
+const dateKey=()=> $('dateOverride')?.value || today();
+function record(d=dateKey()){if(!db[d])db[d]={minutes:{},creator:{},gym:{},meta:{}};return db[d]}
+function save(){localStorage.setItem(KEY,JSON.stringify(db));render()}
+function mins(){return subjects.reduce((a,s)=>a+(+record().minutes[s]||0),0)}
+function fmt(m){return `${Math.floor(m/60)}h ${m%60}m`}
+function pct(){let r=record(),items=[...subjects.map(s=>(+r.minutes[s]||0)>0),...creatorItems.map(x=>!!r.creator[x]),...gymItems.map(x=>!!r.gym[x])];return Math.round(items.filter(Boolean).length/items.length*100)}
+function checkboxList(target,items,group){let r=record();$(target).innerHTML=items.map((x,i)=>`<div class="habit"><input type="checkbox" id="${group}_${i}" ${r[group][x]?'checked':''}><label for="${group}_${i}">${x}</label></div>`).join('');items.forEach((x,i)=>$(group+'_'+i).addEventListener('change',e=>{record()[group][x]=e.target.checked;save()}))}
+function render(){
+ let r=record(),p=pct(),n=mins();$('todayLabel').textContent=new Date(dateKey()+'T12:00:00').toLocaleDateString('en-IN',{weekday:'short',day:'numeric',month:'short',year:'numeric'});
+ $('doneCount').textContent=`${[...subjects.filter(s=>(+r.minutes[s]||0)>0),...creatorItems.filter(x=>r.creator[x]),...gymItems.filter(x=>r.gym[x])].length}/${subjects.length+creatorItems.length+gymItems.length}`;
+ $('progressText').textContent=p+'%';$('progressRing').style.setProperty('--p',p+'%');$('studyTotal').textContent=$('studyTotal2').textContent=fmt(n);
+ $('uploadStatus').textContent=r.creator['Short uploaded']?'Uploaded':'Not yet';$('gymStatus').textContent=r.gym['Workout completed']?'Done':(r.meta.workoutType==='Rest day'?'Rest day':'Pending');
+ $('sleepStatus').textContent=r.meta.sleepHours? r.meta.sleepHours+'h':'—';
+ // restore home list without creating a separate saved group
+ let homeItems=[...creatorItems,...gymItems];$('homeHabits').innerHTML=homeItems.map((x,i)=>`<div class="habit"><input type="checkbox" id="home_${i}" ${(creatorItems.includes(x)?r.creator[x]:r.gym[x])?'checked':''}><label for="home_${i}">${x}</label><span class="tag">${creatorItems.includes(x)?'Creator':'Personal'}</span></div>`).join('');
+ homeItems.forEach((x,i)=>$('home_'+i).addEventListener('change',e=>{(creatorItems.includes(x)?record().creator:record().gym)[x]=e.target.checked;save()}));
+ $('dailyNote').value=r.meta.note||'';
+ $('subjectInputs').innerHTML=subjects.map((s,i)=>`<div class="subject"><div>${s}<small>Minutes studied today</small></div><input type="number" min="0" id="m_${i}" value="${r.minutes[s]||0}"></div>`).join('');
+ $('lectures').value=r.meta.lectures||'';$('questions').value=r.meta.questions||'';$('mock').value=r.meta.mock||'';
+ $('creatorHabits').innerHTML=creatorItems.map((x,i)=>`<div class="habit"><input type="checkbox" id="c_${i}" ${r.creator[x]?'checked':''}><label for="c_${i}">${x}</label></div>`).join('');
+ creatorItems.forEach((x,i)=>$('c_'+i).addEventListener('change',e=>{record().creator[x]=e.target.checked;save()}));
+ $('videoIdea').value=r.meta.videoIdea||'';$('videoLink').value=r.meta.videoLink||'';
+ $('gymHabits').innerHTML=gymItems.map((x,i)=>`<div class="habit"><input type="checkbox" id="g_${i}" ${r.gym[x]?'checked':''}><label for="g_${i}">${x}</label></div>`).join('');
+ gymItems.forEach((x,i)=>$('g_'+i).addEventListener('change',e=>{record().gym[x]=e.target.checked;save()}));
+ $('workoutType').value=r.meta.workoutType||'Push';$('workoutMinutes').value=r.meta.workoutMinutes||'';$('sleepHours').value=r.meta.sleepHours||'';
+ renderReports();
+}
+function score(k){let r=db[k]||{},n=subjects.filter(s=>+r.minutes?.[s]>0).length+Object.values(r.creator||{}).filter(Boolean).length+Object.values(r.gym||{}).filter(Boolean).length;return[n,r.total||subjects.length+creatorItems.length+gymItems.length]}
+function renderReports(){
+ let days=[];for(let i=6;i>=0;i--){let d=new Date();d.setDate(d.getDate()-i);let k=d.toLocaleDateString('en-CA');days.push([k,subjects.reduce((a,s)=>a+(+(db[k]?.minutes?.[s]||0)),0)])}
+ let max=Math.max(60,...days.map(x=>x[1]));$('weeklyBars').innerHTML=days.map(([d,m])=>`<div class="barcol"><div class="bar" style="height:${Math.max(3,m/max*90)}px"></div>${new Date(d+'T12:00:00').toLocaleDateString('en-IN',{weekday:'short'})}<br>${(m/60).toFixed(1)}h</div>`).join('');
+ let v=$('monthPick').value||today().slice(0,7);$('monthPick').value=v;let [y,mo]=v.split('-').map(Number),first=new Date(y,mo-1,1),count=new Date(y,mo,0).getDate(),offset=(first.getDay()+6)%7,arr=['M','T','W','T','F','S','S'].map(x=>`<div class="day">${x}</div>`);for(let i=0;i<offset;i++)arr.push('<div></div>');
+ for(let d=1;d<=count;d++){let k=`${y}-${String(mo).padStart(2,'0')}-${String(d).padStart(2,'0')}`,r=db[k],total=r?score(k)[0]:0,cls=total>=score(k)[1]?'done':total?'partial':'';arr.push(`<div class="day ${cls} ${k===today()?'today':''}">${d}</div>`)}$('calendar').innerHTML=arr.join('');
+}
+document.querySelectorAll('[data-tab]').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('[data-tab]').forEach(x=>x.classList.toggle('active',x===b));document.querySelectorAll('.section').forEach(x=>x.classList.toggle('active',x.id===b.dataset.tab))}));
+$('dailyNote').addEventListener('input',e=>{record().meta.note=e.target.value;localStorage.setItem(KEY,JSON.stringify(db))});
+$('saveStudy').onclick=()=>{subjects.forEach((s,i)=>record().minutes[s]=Math.max(0,+$('m_'+i).value||0));Object.assign(record().meta,{lectures:+$('lectures').value||0,questions:+$('questions').value||0,mock:$('mock').value});save();alert('Study record saved!')};
+$('saveCreator').onclick=()=>{Object.assign(record().meta,{videoIdea:$('videoIdea').value,videoLink:$('videoLink').value});save();alert('Creator record saved!')};
+$('saveGym').onclick=()=>{Object.assign(record().meta,{workoutType:$('workoutType').value,workoutMinutes:+$('workoutMinutes').value||0,sleepHours:+$('sleepHours').value||0});save();alert('Gym & habit record saved!')};
+$('timerStart').onclick=()=>{if(timer)return;timerStartAt=Date.now()-elapsed*1000;timer=setInterval(()=>{elapsed=Math.floor((Date.now()-timerStartAt)/1000);$('timerDisplay').textContent=new Date(elapsed*1000).toISOString().slice(11,19)},500)};
+$('timerStop').onclick=()=>{if(!timer)return;clearInterval(timer);timer=null;let s=$('timerSubject').value;record().minutes[s]=(+(record().minutes[s]||0))+Math.floor(elapsed/60);elapsed=0;$('timerDisplay').textContent='00:00:00';save();alert('Timer time added to '+s)};
+$('monthPick').addEventListener('change',renderReports);
+$('exportData').onclick=()=>{let blob=new Blob([JSON.stringify(db,null,2)],{type:'application/json'}),a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='mission-2027-backup.json';a.click();URL.revokeObjectURL(a.href)};
+$('importBtn').onclick=()=>$('importFile').click();
+$('importFile').onchange=async e=>{try{let obj=JSON.parse(await e.target.files[0].text());if(!obj||typeof obj!=='object')throw Error();db={...db,...obj};save();alert('Backup imported!')}catch(err){alert('Invalid backup file.')}};
+$('clearDay').onclick=()=>{if(confirm('Clear all saved data for today? This cannot be undone unless you exported a backup.')){delete db[today()];save()}};
+$('greeting').textContent=new Date().getHours()<12?'Good morning. Let’s build momentum.':new Date().getHours()<18?'Stay focused. One block at a time.':'Finish today strong.';
+render();
+</script><script>
+const $q=(h,id)=>$(id).innerHTML=h, esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const put=()=>{try{localStorage.setItem(KEY,JSON.stringify(db))}catch(e){alert('Storage full. Export a backup.')}mirror()};
+const lines=v=>[...new Set(v.split('\n').map(x=>x.trim()).filter(Boolean))];
+const WD=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'];
+const dayKey=n=>{let d=new Date();d.setDate(d.getDate()+n);return d.toLocaleDateString('en-CA')};
+function cfg(){db._cfg||={creator:[...creatorItems],gym:[...gymItems],week:{},rem:[{t:'06:00',m:'Study block shuru karo',on:false},{t:'21:00',m:'Aaj ka record bharo',on:false}]};return db._cfg}
+function applyCfg(){let c=cfg();if(!c.creator.includes('Short uploaded'))c.creator.push('Short uploaded');if(!c.gym.includes('Workout completed'))c.gym.unshift('Workout completed');creatorItems.splice(0,99,...c.creator);gymItems.splice(0,99,...c.gym)}
+function idb(fn){let q=indexedDB.open('m2027',1);q.onupgradeneeded=()=>q.result.createObjectStore('s');q.onsuccess=()=>fn(q.result.transaction('s','readwrite').objectStore('s'))}
+function mirror(){idb(s=>s.put(JSON.stringify(db),'db'))}
+save=function(){let r=record();r.total=subjects.length+creatorItems.length+gymItems.length;put();render()};
+/* timer */
+const TK=KEY+'_timer';let T=JSON.parse(localStorage.getItem(TK)||'null');
+const secs=()=>T?Math.floor((T.acc+(T.at?Date.now()-T.at:0))/1000):0;
+function tick(){$('timerDisplay').textContent=new Date(secs()*1000).toISOString().slice(11,19);$('timerStart').textContent=!T?'Start':T.at?'Pause':'Resume';$('timerSubject').disabled=!!T;if(T)$('timerSubject').value=T.s}
+const keepT=()=>{localStorage.setItem(TK,JSON.stringify(T));tick()};
+$('timerStart').onclick=()=>{if(!T)T={s:$('timerSubject').value,d:today(),acc:0,at:Date.now()};else if(T.at){T.acc+=Date.now()-T.at;T.at=0}else T.at=Date.now();keepT()};
+$('timerStop').onclick=()=>{if(!T)return;let r=record(T.d),s=T.s;r.secs||={};let x=(r.secs[s]||0)+secs();r.minutes[s]=(+r.minutes[s]||0)+Math.floor(x/60);r.secs[s]=x%60;T=null;keepT();save()};
+setInterval(tick,500);
+/* syllabus */
+const SYL={'Mathematics':'Number System\nBODMAS\nDecimals & Fractions\nLCM & HCF\nRatio & Proportion\nPercentage\nMensuration\nTime & Work\nTime & Distance\nSI & CI\nProfit & Loss\nAlgebra\nGeometry & Trigonometry\nStatistics','Reasoning':'Analogies\nSeries\nCoding-Decoding\nMathematical Operations\nRelationships\nSyllogism\nJumbling\nVenn Diagram\nData Interpretation\nDirections\nStatement & Conclusion','General Science':'Physics\nChemistry\nLife Sciences','GK / GS':'Current Affairs\nScience & Technology\nSports\nCulture\nPersonalities\nEconomics\nPolitics'};
+const syl=()=>db._syl||=Object.fromEntries(Object.entries(SYL).map(([k,v])=>[k,v.split('\n')]));
+const card=(tab,h)=>$(tab).insertAdjacentHTML('beforeend',`<div class="card">${h}</div>`);
+card('study','<h2>Syllabus tracker</h2><div id="sylBox"></div><div class="field"><label>Edit chapters</label><select id="sylSub"></select><textarea id="sylText" rows="5"></textarea></div><button id="sylSave">Save chapters</button>');
+card('study','<h2>Mock test history</h2><div class="grid">'+[['mScore','Score'],['mMax','Total marks'],['mRight','Correct'],['mTried','Attempted']].map(([i,l])=>`<div class="field"><label>${l}</label><input type="number" min="0" id="${i}"></div>`).join('')+'</div><button class="primary" id="mAdd">Add test</button><div id="mockBox"></div>');
+card('creator','<h2>30-day upload plan</h2><div id="planBox"></div>');
+card('gym','<h2>Workout history</h2><div id="gymBox"></div>');
+card('reports','<h2>Auto reports</h2><div id="autoRep"></div>');
+card('reports','<h2>Habit heatmap (selected month)</h2><div style="overflow-x:auto" id="heat"></div>');
+card('plan','<h2>Daily routine</h2><p class="note">One item per line.</p><div class="field"><label>Creator</label><textarea id="rC" rows="5"></textarea></div><div class="field"><label>Personal</label><textarea id="rG" rows="5"></textarea></div><h3>Weekly routine</h3>'+WD.map((d,i)=>`<div class="field"><label>${d} (one task per line)</label><textarea id="w${i}" rows="2"></textarea></div>`).join('')+'<button class="primary" id="rSave">Save routines</button>');
+card('plan','<h2>Reminders</h2><p class="note">Works while the app is open or recently in background. For must-not-miss times, also set a phone alarm.</p><div id="remBox"></div><div class="btnrow"><button id="remAdd">Add reminder</button><button class="primary" id="remAllow">Allow notifications</button></div>');
+$('exportData').insertAdjacentHTML('afterend','<button id="shareData">Backup to Drive (share)</button>');
+$('sylSub').innerHTML=subjects.slice(0,4).map(s=>`<option>${s}</option>`).join('');
+$('sylSub').onchange=()=>$('sylText').value=(syl()[$('sylSub').value]||[]).join('\n');
+$('sylSave').onclick=()=>{syl()[$('sylSub').value]=lines($('sylText').value);save()};
+$('mAdd').onclick=()=>{let [score,max,right,tried]=['mScore','mMax','mRight','mTried'].map(i=>+$(i).value);if(!(max>0&&score<=max&&right<=tried))return alert('Check marks: score ≤ total, correct ≤ attempted.');(db._mocks||=[]).push({d:today(),score,max,right,tried});['mScore','mMax','mRight','mTried'].forEach(i=>$(i).value='');save()};
+$('rSave').onclick=()=>{let c=cfg();c.creator=lines($('rC').value);c.gym=lines($('rG').value).filter(x=>!c.creator.includes(x));WD.forEach((d,i)=>c.week[i]=lines($('w'+i).value));applyCfg();save();alert('Routines saved. Old records are kept.')};
+$('remAdd').onclick=()=>{cfg().rem.push({t:'18:00',m:'Reminder',on:true});save()};
+$('remAllow').onclick=async()=>{if(!('Notification'in window))return alert('This browser has no notification support.');alert('Notification permission: '+await Notification.requestPermission())};
+$('shareData').onclick=async()=>{let f=new File([JSON.stringify(db)],`mission-2027-${today()}.txt`,{type:'text/plain'});if(navigator.canShare?.({files:[f]}))try{await navigator.share({files:[f]})}catch(e){}else alert('Sharing not supported here. Use Export backup.')};
+$('importFile').accept='.json,.txt';
+$('importFile').onchange=async e=>{try{let o=JSON.parse(await e.target.files[0].text());if(!o||typeof o!=='object'||Array.isArray(o))throw 0;if(!confirm('Import? Matching dates and lists will be replaced by the backup.'))return;db={...db,...o};applyCfg();put();render();alert('Backup imported!')}catch(x){alert('Invalid backup file.')}e.target.value=''};
+const dates=()=>Object.keys(db).filter(k=>/^\d{4}-/.test(k)).sort().reverse();
+function report(from){let m=0,up=0,g=0,done=0,tot=0;for(let i=from;i<=0;i++){let k=dayKey(i),r=db[k];let [a,b]=score(k);done+=a;tot+=b;if(!r)continue;m+=subjects.reduce((x,s)=>x+(+r.minutes?.[s]||0),0);up+=r.creator?.['Short uploaded']?1:0;g+=r.gym?.['Workout completed']?1:0}return `Study ${fmt(m)} · Habits ${Math.round(done/tot*100)}% · Uploads ${up} · Gym ${g}`}
+function extra(){let c=cfg(),S=syl(),r=record(),w=c.week[new Date().getDay()]||[];
+w.forEach((x,i)=>{$('homeHabits').insertAdjacentHTML('beforeend',`<div class="habit"><input type="checkbox" id="wk${i}" ${r.week?.[x]?'checked':''}><label for="wk${i}">${esc(x)}</label><span class="tag">Weekly</span></div>`);$('wk'+i).onchange=e=>{(record().week||={})[x]=e.target.checked;save()}});
+db._done||={};$q(Object.entries(S).map(([s,ch],i)=>{let n=ch.filter(x=>db._done[s+'|'+x]).length;return `<details data-i="${i}"><summary class="habit">${s} · ${n}/${ch.length} (${ch.length?Math.round(n/ch.length*100):0}%)</summary>${ch.map(x=>`<label class="habit"><input type="checkbox" data-k="${esc(s+'|'+x)}" ${db._done[s+'|'+x]?'checked':''}>${esc(x)}</label>`).join('')}</details>`}).join(''),'sylBox');
+$('sylBox').querySelectorAll('input').forEach(b=>b.onchange=()=>{let open=[...$('sylBox').querySelectorAll('details[open]')].map(d=>d.dataset.i);if(b.checked)db._done[b.dataset.k]=today();else delete db._done[b.dataset.k];save();open.forEach(i=>$('sylBox').children[i].open=true)});
+$('sylSub').onchange();
+let M=db._mocks||[],pts=M.map((m,i)=>`${M.length>1?i/(M.length-1)*290+5:150},${85-Math.max(0,m.score/m.max)*80}`);
+$q((M.length?`<svg viewBox="0 0 300 90" width="100%"><polyline fill="none" stroke="#37d69a" stroke-width="2" points="${pts.join(' ')}"/>${pts.map(p=>`<circle r="3" fill="#37d69a" cx="${p.split(',')[0]}" cy="${p.split(',')[1]}"/>`).join('')}</svg>`:'<p class="note">No tests yet.</p>')+M.map((m,i)=>`<div class="row"><span>${m.d} · ${+m.score}/${+m.max} · Accuracy ${m.tried?Math.round(m.right/m.tried*100):0}%</span><button class="danger" data-i="${i}">✕</button></div>`).reverse().join(''),'mockBox');
+$('mockBox').querySelectorAll('button').forEach(b=>b.onclick=()=>{if(confirm('Delete this test?')){M.splice(b.dataset.i,1);save()}});
+db._plan||={};$q([...Array(30)].map((_,i)=>{let k=dayKey(i);return `<div class="field"><label>${k}${db[k]?.creator?.['Short uploaded']?' ✅':''}</label><input type="text" data-k="${k}" value="${esc(db._plan[k]||'')}" placeholder="Video idea"></div>`}).join(''),'planBox');
+$('planBox').querySelectorAll('input').forEach(x=>x.oninput=()=>{db._plan[x.dataset.k]=x.value;put()});
+let wk=0;for(let i=-6;i<=0;i++)wk+=db[dayKey(i)]?.gym?.['Workout completed']?1:0;
+$q(`<p class="green">Last 7 days: ${wk}/6 workouts</p>`+dates().filter(k=>db[k].gym?.['Workout completed']||db[k].meta?.workoutMinutes).map(k=>`<div class="row"><span>${k}</span><span class="muted">${esc(db[k].meta.workoutType||'Workout')} · ${+db[k].meta.workoutMinutes||0} min</span></div>`).join(''),'gymBox');
+$q(`<h3>Today</h3><p>${report(0)}</p><h3>Last 7 days</h3><p>${report(-6)}</p>`,'autoRep');heat()}
+function heat(){let v=$('monthPick').value,[y,m]=v.split('-').map(Number),n=new Date(y,m,0).getDate();$q('<table style="font-size:10px;border-spacing:2px">'+[...creatorItems,...gymItems].map(h=>`<tr><td style="white-space:nowrap">${esc(h)}</td>${[...Array(n)].map((_,i)=>{let r=db[`${v}-${String(i+1).padStart(2,'0')}`],on=r?.creator?.[h]||r?.gym?.[h];return `<td title="${i+1}" style="min-width:12px;height:12px;background:${on?'#37d69a':'#263448'}"></td>`}).join('')}</tr>`).join('')+'</table>','heat')}
+$('monthPick').addEventListener('change',heat);
+const base=render;render=function(){base();extra();$('remBox').innerHTML=cfg().rem.map((x,i)=>`<div class="row" data-i="${i}"><input type="checkbox" ${x.on?'checked':''}><input type="time" value="${esc(x.t)}"><input type="text" value="${esc(x.m)}"><button class="danger">✕</button></div>`).join('');
+[...$('remBox').children].forEach(el=>{let i=el.dataset.i,[on,t,m]=el.querySelectorAll('input'),x=cfg().rem[i];el.onchange=()=>{Object.assign(x,{on:on.checked,t:t.value,m:m.value,last:''});put()};el.querySelector('button').onclick=()=>{cfg().rem.splice(i,1);save()}});
+$('rC').value=creatorItems.join('\n');$('rG').value=gymItems.join('\n');WD.forEach((d,i)=>$('w'+i).value=(cfg().week[i]||[]).join('\n'))};
+let shown=today();
+setInterval(()=>{let now=new Date().toTimeString().slice(0,5);if(shown!==today()){shown=today();render()}cfg().rem.forEach(x=>{if(x.on&&x.t===now&&x.last!==today()){x.last=today();put();if(window.Notification?.permission==='granted')navigator.serviceWorker?.ready.then(s=>s.showNotification('MISSION 2027',{body:x.m,icon:'icon.png'}));else alert(x.m)}})},20000);
+function start(){applyCfg();render();tick()}
+if(!localStorage.getItem(KEY))idb(s=>{let q=s.get('db');q.onsuccess=()=>{if(q.result)db=JSON.parse(q.result);start()}});else start();
+navigator.storage?.persist?.();
+if('serviceWorker'in navigator&&location.protocol.startsWith('http'))navigator.serviceWorker.register('sw.js');
+</script></body></html>
